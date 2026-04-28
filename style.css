@@ -1,0 +1,2199 @@
+/* ============================================================
+   VOLTASPHERE TECHNOLOGY — DESIGN SYSTEM
+   Defense Documentation Aesthetic | Phase 1: Foundation
+   voltaspheregroup.com
+   ============================================================ */
+
+/* ── FONTS ──────────────────────────────────────────────────
+   TODO: Self-host these fonts. Government networks may block
+   Google Fonts CDN. Replace @import with @font-face declarations
+   pointing to local WOFF2 files in /fonts/.
+   TODO: When budget allows, replace --font-display with
+   Söhne Breit Black (Klim Type Foundry) — per DESIGN_PLAN §1.2.
+   ---------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,700;1,400&family=Inter+Tight:wght@800;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+
+/* ============================================================
+   § 1.1 — COLOR PALETTE  (DESIGN_PLAN §1.1)
+   Color carries meaning, not decoration.
+   ============================================================ */
+:root {
+  /* Primary */
+  --color-ink:        #0A0A0A;  /* body text, structure, nav */
+  --color-paper:      #FAFAF7;  /* page background — slight warmth, reads as printed */
+  --color-pure-black: #000000;  /* hard rules, borders only */
+
+  /* Signal colors — use sparingly. These are MEANING, not decoration. */
+  --color-amber: #C8881A;  /* compliance/qualified/active — <5% of any view */
+  --color-red:   #B0272D;  /* Oct 2027 deadline — used once, twice maximum */
+
+  /* Neutrals */
+  --color-graphite:   #2A2A2A;  /* secondary text */
+  --color-steel:      #6B6B6B;  /* tertiary, captions, metadata */
+  --color-rule-gray:  #D4D4D0;  /* hairline borders, table dividers */
+  --color-panel-gray: #EEEEEA;  /* subtle section backgrounds */
+  --color-field:      #F0F0EC;  /* form field fill — slightly darker than paper */
+}
+
+
+/* ============================================================
+   § 1.2 — TYPOGRAPHY  (DESIGN_PLAN §1.2)
+   ============================================================ */
+:root {
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'IBM Plex Mono', 'Courier New', monospace;
+
+  /* Type scale (rem-based) */
+  --text-h1:   3.5rem;     /* 56px — lh 1.05, ls -0.02em */
+  --text-h2:   2.25rem;    /* 36px — lh 1.15, ls -0.015em */
+  --text-h3:   1.5rem;     /* 24px — lh 1.25 */
+  --text-h4:   1.125rem;   /* 18px — UPPERCASE mono, ls +0.08em */
+  --text-body: 1rem;       /* 16px — lh 1.55 */
+  --text-meta: 0.8125rem;  /* 13px — mono, UPPERCASE, ls +0.1em */
+  --text-chip: 0.6875rem;  /* 11px — mono, UPPERCASE, ls +0.12em */
+}
+
+
+/* ============================================================
+   § 1.3 — GRID & SPACING  (DESIGN_PLAN §1.3)
+   8px baseline grid. Use ONLY these values.
+   ============================================================ */
+:root {
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  --container-max:   1200px;
+  --nav-height:      64px;
+  --doc-strip-h:     32px;
+  --section-v:       96px;   /* desktop section vertical padding */
+}
+
+
+/* ============================================================
+   RESET + BASE  (DESIGN_PLAN §1.4)
+   border-radius: 0 globally. No exceptions except .timeline__dot.
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul, ol { list-style: none; }
+
+a {
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+a:hover { color: var(--color-amber); }
+
+table { width: 100%; border-collapse: collapse; }
+
+/* Global focus-visible outline — § 7 Accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+
+/* ============================================================
+   SKIP-TO-CONTENT LINK  (DESIGN_PLAN §7)
+   ============================================================ */
+.skip-to-content {
+  position: absolute;
+  top: -100%;
+  left: var(--space-6);
+  z-index: 200;
+  padding: var(--space-2) var(--space-6);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: top 0.15s;
+}
+
+.skip-to-content:focus {
+  top: calc(var(--doc-strip-h) + var(--space-2));
+  color: var(--color-paper);
+}
+
+
+/* ============================================================
+   § 2.1 — DOCUMENT HEADER STRIP  (DESIGN_PLAN §2.1)
+   32px ink-black bar at very top of every page, above nav.
+   Sets the document tone before the user reads anything else.
+   ============================================================ */
+.doc-strip {
+  height: var(--doc-strip-h);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: var(--text-chip);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  padding: 0 var(--space-6);
+  user-select: none;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.doc-strip__sep {
+  color: var(--color-steel);
+  flex-shrink: 0;
+}
+
+
+/* ============================================================
+   § 5.1 — PRIMARY NAV  (DESIGN_PLAN §5.1)
+   Wordmark flush left. Links flush right. Sticky on scroll.
+   ============================================================ */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-paper);
+  border-bottom: 2px solid var(--color-pure-black);
+  transition: border-bottom-width 0.2s;
+}
+
+/* Border thins to 1px when stuck — heavy line feels wrong while scrolling */
+.site-nav.is-stuck {
+  border-bottom-width: 1px;
+}
+
+.site-nav__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Wordmark */
+.site-nav__wordmark {
+  font-family: var(--font-display);
+  font-size: var(--text-meta);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.site-nav__wordmark:hover { color: var(--color-ink); }
+
+/* Nav link list */
+.site-nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.site-nav__links a {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink);
+  position: relative;
+  padding-bottom: 3px;
+}
+
+/* Hover underline: amber, draws left-to-right over 200ms */
+.site-nav__links a::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--color-amber);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.site-nav__links a:hover::after {
+  transform: scaleX(1);
+}
+
+/* Active page: 2px ink-black underline, persistent */
+.site-nav__links a.active {
+  color: var(--color-ink);
+}
+
+.site-nav__links a.active::after {
+  background: var(--color-ink);
+  height: 2px;
+  transform: scaleX(1);
+}
+
+/* Mobile hamburger toggle */
+.site-nav__toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-2);
+  color: var(--color-ink);
+}
+
+.site-nav__toggle-icon,
+.site-nav__toggle-icon::before,
+.site-nav__toggle-icon::after {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--color-ink);
+}
+
+.site-nav__toggle-icon {
+  position: relative;
+}
+
+.site-nav__toggle-icon::before,
+.site-nav__toggle-icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.site-nav__toggle-icon::before { top: -7px; }
+.site-nav__toggle-icon::after  { top:  7px; }
+
+
+/* ============================================================
+   TEMPORARY BRIDGE — existing <nav> element styles
+   Applies basic design direction to current HTML before Phase 2
+   restructures markup to use .site-nav classes.
+   Remove this block in Phase 2.
+   ============================================================ */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-paper);
+  border-bottom: 2px solid var(--color-pure-black);
+  padding: 0 var(--space-6);
+}
+
+nav ul {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+nav ul li:first-child {
+  margin-right: auto;
+}
+
+nav a {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink);
+  position: relative;
+  padding-bottom: 3px;
+}
+
+nav a strong {
+  font-weight: 900;
+  font-family: var(--font-display);
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--color-amber);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+nav a:hover::after { transform: scaleX(1); }
+
+nav a.active::after {
+  background: var(--color-ink);
+  height: 2px;
+  transform: scaleX(1);
+}
+
+nav a:hover { color: var(--color-ink); }
+
+
+/* ============================================================
+   CONTAINER + MAIN
+   ============================================================ */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+main {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-16) var(--space-6);
+}
+
+section {
+  margin-bottom: var(--space-16);
+}
+
+
+/* ============================================================
+   TYPOGRAPHY — HEADINGS + BODY
+   ============================================================ */
+h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  margin-bottom: var(--space-6);
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+  margin-bottom: var(--space-4);
+}
+
+h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-ink);
+  margin-bottom: var(--space-3);
+}
+
+h4 {
+  font-family: var(--font-mono);
+  font-size: var(--text-h4);
+  font-weight: 400;
+  line-height: 1.35;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink);
+  margin-bottom: var(--space-3);
+}
+
+p {
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--color-graphite);
+  margin-bottom: var(--space-4);
+}
+
+p:last-child { margin-bottom: 0; }
+
+/* Mono inline — wrap any spec value or code in this */
+.mono { font-family: var(--font-mono); }
+
+/* Amber kicker line above headings */
+.kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-chip);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-amber);
+  margin-bottom: var(--space-3);
+}
+
+.kicker--steel { color: var(--color-steel); }
+
+/* Pull-quote blockquote */
+blockquote {
+  border-left: 4px solid var(--color-ink);
+  padding-left: var(--space-6);
+  margin: var(--space-8) 0;
+}
+
+blockquote p {
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--color-ink);
+  line-height: 1.4;
+  margin-bottom: var(--space-3);
+}
+
+blockquote footer,
+blockquote cite {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-steel);
+  font-style: normal;
+}
+
+/* Images — grayscale, 1px border, no shadow */
+figure img {
+  border: 1px solid var(--color-ink);
+  filter: grayscale(100%) contrast(1.05);
+  width: 100%;
+}
+
+figcaption {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-steel);
+  margin-top: var(--space-2);
+}
+
+
+/* ============================================================
+   BUTTONS  (DESIGN_PLAN §3.3)
+   Default: 1px border, transparent fill.
+   Hover: fill flip + arrow slides in from -8px.
+   No glow. No shadow. No rounded corners.
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-6);
+  border: 1px solid var(--color-ink);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  text-decoration: none;
+}
+
+.btn .btn__arrow {
+  display: inline-block;
+  transform: translateX(-8px);
+  opacity: 0;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.btn:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.btn:hover .btn__arrow {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* Inverse button — for dark panel background */
+.btn--inverse {
+  border-color: var(--color-paper);
+  color: var(--color-paper);
+}
+
+.btn--inverse:hover {
+  background: var(--color-amber);
+  border-color: var(--color-amber);
+  color: var(--color-ink);
+}
+
+/* Full-width submit button */
+.btn--full {
+  width: 100%;
+  justify-content: center;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: var(--space-4) var(--space-6);
+  border: none;
+}
+
+.btn--full .btn__arrow {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.btn--full:hover .btn__arrow {
+  transform: translateX(4px);
+}
+
+
+/* ============================================================
+   § 2.5 — SPEC TABLE  (DESIGN_PLAN §2.5)
+   The single most important content component on this site.
+   Used on every page. Build once, apply with class="spec-table".
+   ============================================================ */
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid var(--color-pure-black);
+  border-bottom: 2px solid var(--color-pure-black);
+  margin: var(--space-8) 0;
+}
+
+/* Header row — ink black fill, paper white mono text */
+.spec-table thead tr {
+  background: var(--color-ink);
+}
+
+.spec-table th {
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-paper);
+  text-align: left;
+  border: none;
+}
+
+/* Body cells */
+.spec-table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-rule-gray);
+  vertical-align: top;
+}
+
+.spec-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Column 1 — label: mono uppercase, steel gray, 40% width */
+.spec-table td:first-child {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-steel);
+  width: 40%;
+}
+
+/* Column 2 — value: mono, deliberately larger than label, bold, ink black */
+.spec-table td:nth-child(2) {
+  font-family: var(--font-mono);
+  font-size: var(--text-h4);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+/* Hover: Panel Gray fill + 3px amber left-edge accent slides in */
+.spec-table tbody tr {
+  transition: background 0.15s;
+}
+
+.spec-table tbody tr:hover td {
+  background: var(--color-panel-gray);
+}
+
+.spec-table tbody td:first-child {
+  transition: box-shadow 0.15s;
+}
+
+.spec-table tbody tr:hover td:first-child {
+  box-shadow: inset 3px 0 0 var(--color-amber);
+}
+
+/* Performance comparison modifier — de-emphasize NMC baseline column */
+.spec-table--compare td:nth-child(2) {
+  color: var(--color-ink);
+}
+
+.spec-table--compare td:nth-child(3) {
+  font-family: var(--font-mono);
+  font-size: var(--text-h4);
+  font-weight: 400;
+  color: var(--color-steel);
+}
+
+.spec-table--compare td:nth-child(4) {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--color-steel);
+}
+
+/* Column highlight: VST Nb header gets 4px amber underline */
+.spec-table th.col-highlight {
+  border-bottom: 4px solid var(--color-amber);
+}
+
+.spec-table th.col-de-emphasize {
+  color: var(--color-steel);
+}
+
+/* Team core table variant — 3 columns, equal treatment */
+.spec-table--team td:first-child {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--color-ink);
+  width: 25%;
+}
+
+.spec-table--team td:nth-child(2) {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-steel);
+  width: 30%;
+}
+
+.spec-table--team td:nth-child(3) {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--color-graphite);
+  width: 45%;
+}
+
+
+/* ============================================================
+   § 2.3 — QUALIFICATION CHIPS  (DESIGN_PLAN §2.3)
+   Five variants. Used in qualification table, product cards,
+   anywhere status matters.
+   ============================================================ */
+.chip {
+  display: inline-block;
+  padding: 2px var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-chip);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  line-height: 1.6;
+}
+
+/* CURRENT — amber bg. "This is verified/active." */
+.chip--current {
+  background: var(--color-amber);
+  color: var(--color-ink);
+}
+
+/* ACTIVE TESTING — white bg, 1px ink-black border */
+.chip--testing {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+}
+
+/* FUNDED NOT STARTED — de-emphasized, steel border + text */
+.chip--funded {
+  background: var(--color-paper);
+  color: var(--color-steel);
+  border: 1px solid var(--color-steel);
+}
+
+/* CONTACT — link styled, no fill */
+.chip--contact {
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-ink);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.chip--contact:hover {
+  color: var(--color-amber);
+  border-color: var(--color-amber);
+}
+
+/* INVERSE — for the inverted government panel (dark bg) */
+.chip--inverse {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: 1px solid var(--color-paper);
+}
+
+/* Chip group — wrapping flex container */
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip-group--stacked {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+/* ============================================================
+   § 2.2 — SECTION NUMBERING  (DESIGN_PLAN §2.2)
+   Mono section number in 24x24 box, flush left. H2 to its right.
+   ============================================================ */
+.section-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+/* Row containing the section number box + heading */
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.section-heading h2,
+.section-heading h3 {
+  margin-bottom: 0;
+}
+
+
+/* ============================================================
+   § 2.4 — LINE-DRAW DIVIDERS  (DESIGN_PLAN §2.4)
+   CSS-only in Phase 1. Scroll-triggered draw animation in Phase 4.
+   Usage: <div class="section-divider" data-section="[ §02 ]"></div>
+   ============================================================ */
+.section-divider {
+  position: relative;
+  height: 1px;
+  background: var(--color-ink);
+  margin: var(--space-16) 0;
+}
+
+.section-divider::after {
+  content: attr(data-section);
+  position: absolute;
+  right: 20%;   /* label sits ~80% from left */
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--color-paper);
+  padding: 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-chip);
+  color: var(--color-ink);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+
+/* ============================================================
+   § 2.6 — CROSSHAIR CORNER MARKS  (DESIGN_PLAN §2.6)
+   1px ink-black L-shaped corner marks, 12px legs.
+   Two pseudo-elements per element = TL + BR.
+   For full four corners: add <div class="corners-inner"> child.
+   Phase 4 animates the draw-in; Phase 1 establishes static state.
+   ============================================================ */
+.has-corners {
+  position: relative;
+}
+
+.has-corners::before,
+.has-corners::after,
+.has-corners .corners-inner::before,
+.has-corners .corners-inner::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Top-left */
+.has-corners::before {
+  top: 0; left: 0;
+  border-top: 1px solid var(--color-ink);
+  border-left: 1px solid var(--color-ink);
+}
+
+/* Bottom-right */
+.has-corners::after {
+  bottom: 0; right: 0;
+  border-bottom: 1px solid var(--color-ink);
+  border-right: 1px solid var(--color-ink);
+}
+
+/* Top-right (requires .corners-inner child) */
+.has-corners .corners-inner::before {
+  top: 0; right: 0;
+  border-top: 1px solid var(--color-ink);
+  border-right: 1px solid var(--color-ink);
+}
+
+/* Bottom-left (requires .corners-inner child) */
+.has-corners .corners-inner::after {
+  bottom: 0; left: 0;
+  border-bottom: 1px solid var(--color-ink);
+  border-left: 1px solid var(--color-ink);
+}
+
+/* Hover-reveal variant — corners appear on hover (product cards, stat panels) */
+.hover-corners {
+  position: relative;
+}
+
+.hover-corners::before,
+.hover-corners::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 1;
+}
+
+.hover-corners::before {
+  top: 0; left: 0;
+  border-top: 1px solid var(--color-ink);
+  border-left: 1px solid var(--color-ink);
+}
+
+.hover-corners::after {
+  bottom: 0; right: 0;
+  border-bottom: 1px solid var(--color-ink);
+  border-right: 1px solid var(--color-ink);
+}
+
+.hover-corners:hover::before,
+.hover-corners:hover::after {
+  opacity: 1;
+}
+
+
+/* ============================================================
+   § 5.3 — FOOTER  (DESIGN_PLAN §5.3)
+   All text mono, 12px, steel gray. DOC code echoes the header
+   strip — bookends the document.
+   ============================================================ */
+.site-footer {
+  border-top: 2px solid var(--color-pure-black);
+  margin-top: var(--space-24);
+  padding: var(--space-8) 0 var(--space-12);
+}
+
+.site-footer__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.site-footer__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-8);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-rule-gray);
+}
+
+.site-footer__brand {
+  flex-shrink: 0;
+}
+
+.site-footer__wordmark {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-steel);
+}
+
+.site-footer__url {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--color-steel);
+  margin-top: var(--space-1);
+}
+
+.site-footer__nav {
+  display: flex;
+  gap: var(--space-6);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.site-footer__nav a {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-steel);
+}
+
+.site-footer__nav a:hover { color: var(--color-ink); }
+
+.site-footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.site-footer__legal {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--color-steel);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.7;
+}
+
+.site-footer__doc {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--color-steel);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: right;
+}
+
+/* Temporary bridge — existing <footer> element */
+footer {
+  border-top: 2px solid var(--color-pure-black);
+  margin-top: var(--space-16);
+  padding: var(--space-8) var(--space-6);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--color-steel);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+footer p { color: var(--color-steel); font-size: var(--text-meta); }
+
+footer a {
+  color: var(--color-steel);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+footer a:hover { color: var(--color-ink); }
+
+
+/* ============================================================
+   STAT PANELS + HERO COUNTER STRIP
+   Used on index.html (trust strip) and team.html (hero stats).
+   ============================================================ */
+
+/* Grid containers */
+.stat-grid {
+  display: grid;
+  margin: var(--space-8) 0;
+}
+
+.stat-grid--5 { grid-template-columns: repeat(5, 1fr); }
+.stat-grid--4 { grid-template-columns: repeat(4, 1fr); }
+.stat-grid--3 { grid-template-columns: repeat(3, 1fr); }
+
+/* Individual stat panel */
+.stat-panel {
+  padding: var(--space-8);
+  border: 1px solid var(--color-rule-gray);
+  border-right: none;
+}
+
+.stat-grid > .stat-panel:last-child {
+  border-right: 1px solid var(--color-rule-gray);
+}
+
+/* Team hero stat strip — 2px top/bottom borders, right-border dividers only */
+.stat-strip {
+  border-top: 2px solid var(--color-ink);
+  border-bottom: 2px solid var(--color-ink);
+  margin: var(--space-8) 0;
+}
+
+.stat-strip.stat-grid--4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.stat-strip .stat-panel {
+  border-top: none;
+  border-bottom: none;
+  border-left: none;
+  border-right: 1px solid var(--color-rule-gray);
+  padding: var(--space-12) var(--space-6);
+}
+
+.stat-strip .stat-panel:last-child {
+  border-right: none;
+}
+
+/* Stat number — animated by Phase 4 JS */
+.stat-number {
+  font-family: var(--font-mono);
+  font-size: 5rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-ink);
+  display: block;
+}
+
+.stat-number--large { font-size: 6rem; }
+
+.stat-prefix,
+.stat-suffix {
+  font-family: var(--font-mono);
+  font-size: 2.5rem;
+  color: var(--color-steel);
+}
+
+.stat-divider {
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: var(--color-ink);
+  margin: var(--space-3) 0;
+}
+
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-steel);
+  line-height: 1.4;
+}
+
+
+/* ============================================================
+   COMPLIANCE TIMELINE  (DESIGN_PLAN §4.1)
+   Three nodes. Oct 2027 node uses Signal Red — the only red
+   on the entire site.
+   ============================================================ */
+.timeline {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  padding: var(--space-12) 0 var(--space-8);
+}
+
+.timeline__track {
+  position: absolute;
+  top: var(--space-12);
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--color-ink);
+  /* Phase 4: stroke-dashoffset draw animation triggers on scroll */
+}
+
+.timeline__node {
+  flex: 1;
+  position: relative;
+  padding-top: var(--space-8);
+  padding-right: var(--space-4);
+}
+
+.timeline__dot {
+  position: absolute;
+  top: -6px;  /* aligns with track */
+  left: 0;
+  width: 12px;
+  height: 12px;
+  background: var(--color-ink);
+  border-radius: 50%;  /* deliberate exception — timeline nodes are circles */
+}
+
+/* Oct 2027 node — Signal Red. Used once here, maximum once more site-wide. */
+.timeline__node--red .timeline__dot {
+  background: var(--color-red);
+}
+
+.timeline__date {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-graphite);
+  margin-bottom: var(--space-2);
+}
+
+.timeline__policy {
+  font-family: var(--font-display);
+  font-size: var(--text-h4);
+  font-weight: 700;
+  color: var(--color-ink);
+  margin-bottom: var(--space-2);
+}
+
+.timeline__node--red .timeline__policy {
+  color: var(--color-red);
+}
+
+.timeline__desc {
+  font-size: 0.875rem;
+  color: var(--color-steel);
+  line-height: 1.4;
+}
+
+
+/* ============================================================
+   PRODUCTS — STICKY SUB-NAV  (DESIGN_PLAN §4.2)
+   ============================================================ */
+.sub-nav {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 90;
+  background: var(--color-paper);
+  border-bottom: 1px solid var(--color-rule-gray);
+}
+
+.sub-nav__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+  display: flex;
+  gap: var(--space-8);
+  height: 48px;
+  align-items: center;
+  overflow-x: auto;
+}
+
+.sub-nav a {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-steel);
+  white-space: nowrap;
+  position: relative;
+  padding-bottom: 2px;
+  flex-shrink: 0;
+}
+
+.sub-nav a.active {
+  color: var(--color-ink);
+}
+
+.sub-nav a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-amber);
+}
+
+
+/* ============================================================
+   PRODUCTS — DATA SHEET BLOCK  (DESIGN_PLAN §4.2)
+   ============================================================ */
+.data-sheet {
+  border: 1px solid var(--color-ink);
+  padding: var(--space-12) var(--space-8);
+  margin: var(--space-8) 0;
+  position: relative;
+}
+
+.data-sheet__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.data-sheet__chips {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.data-sheet__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  margin: var(--space-6) 0;
+}
+
+/* SVG silhouette placeholder */
+.data-sheet__silhouette {
+  border: 1px solid var(--color-rule-gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 5/3;
+  overflow: hidden;
+  padding: var(--space-6);
+}
+
+.data-sheet__silhouette svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.data-sheet__cta {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-rule-gray);
+}
+
+/* Extended coverage 3-column cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  margin: var(--space-6) 0;
+}
+
+.card {
+  border: 1px solid var(--color-rule-gray);
+  padding: var(--space-8);
+}
+
+.card__kicker {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-amber);
+  margin-bottom: var(--space-3);
+}
+
+.card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h4);
+  font-weight: 700;
+  color: var(--color-ink);
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
+}
+
+.card__subtitle {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--color-steel);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-3);
+}
+
+.card__body {
+  font-size: 0.9rem;
+  color: var(--color-graphite);
+  line-height: 1.55;
+}
+
+.card__specs {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-rule-gray);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--color-ink);
+  letter-spacing: 0.04em;
+}
+
+
+/* ============================================================
+   TECHNOLOGY — PILLAR PANELS  (DESIGN_PLAN §4.3)
+   ============================================================ */
+.pillar-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  margin: var(--space-6) 0;
+}
+
+.pillar-panel {
+  border: 1px solid var(--color-rule-gray);
+  padding: var(--space-12) var(--space-8);
+}
+
+.pillar-panel ul {
+  padding: 0;
+  margin: var(--space-4) 0;
+}
+
+.pillar-panel li {
+  padding: var(--space-2) 0 var(--space-2) var(--space-6);
+  position: relative;
+  font-size: var(--text-body);
+  color: var(--color-graphite);
+  line-height: 1.55;
+}
+
+/* Amber ■ bullet marker */
+.pillar-panel li::before {
+  content: '■';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  color: var(--color-amber);
+  font-size: 0.45rem;
+  font-family: var(--font-mono);
+}
+
+/* 4-column tactical benefit grid */
+.benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+  margin: var(--space-6) 0;
+}
+
+.benefit-card {
+  border: 1px solid var(--color-rule-gray);
+  padding: var(--space-8) var(--space-6);
+}
+
+.benefit-card__icon {
+  width: 24px;
+  height: 24px;
+  margin-bottom: var(--space-4);
+  color: var(--color-ink);
+}
+
+.benefit-card__num {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--color-amber);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
+}
+
+.benefit-card__title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
+}
+
+.benefit-card__body {
+  font-size: 0.9rem;
+  color: var(--color-graphite);
+  line-height: 1.55;
+}
+
+/* Data note / transparency panels */
+.data-note {
+  border-left: 4px solid var(--color-ink);
+  background: var(--color-panel-gray);
+  padding: var(--space-4) var(--space-6);
+  margin: var(--space-6) 0;
+}
+
+.data-note p {
+  font-size: 0.9rem;
+  color: var(--color-graphite);
+}
+
+
+/* ============================================================
+   TEAM — FOUNDER CARDS  (DESIGN_PLAN §4.4)
+   ============================================================ */
+.founder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  margin: var(--space-6) 0;
+}
+
+.founder-card {
+  border: 1px solid var(--color-rule-gray);
+  padding: var(--space-12) var(--space-8);
+}
+
+.founder-card__photo-row {
+  display: flex;
+  gap: var(--space-6);
+  align-items: flex-start;
+  margin-bottom: var(--space-6);
+}
+
+.founder-card__photo {
+  width: 120px;
+  flex-shrink: 0;
+}
+
+.founder-card__photo img {
+  width: 120px;
+  height: 150px;
+  object-fit: cover;
+  border: 1px solid var(--color-ink);
+}
+
+.founder-card__name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--color-ink);
+  margin-bottom: var(--space-2);
+}
+
+.founder-card__role {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-steel);
+}
+
+.founder-card__bio {
+  font-size: 0.9375rem;
+  color: var(--color-graphite);
+  line-height: 1.6;
+  margin-bottom: var(--space-4);
+}
+
+.founder-card__edu {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-steel);
+  margin-bottom: var(--space-6);
+}
+
+.founder-card__divider {
+  height: 1px;
+  background: var(--color-rule-gray);
+  margin: var(--space-6) 0;
+}
+
+/* Open role advisory callout */
+.open-role {
+  background: var(--color-panel-gray);
+  border-left: 4px solid var(--color-amber);
+  padding: var(--space-8);
+  margin: var(--space-8) 0;
+  position: relative;
+}
+
+/* Academic / industry credential grid */
+.credential-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3) var(--space-8);
+  padding: var(--space-8);
+  border-top: 2px solid var(--color-ink);
+  border-bottom: 2px solid var(--color-ink);
+  margin: var(--space-6) 0;
+}
+
+.credential-item {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink);
+}
+
+/* Defense NDA callout panel */
+.nda-panel {
+  border: 1px solid var(--color-rule-gray);
+  padding: var(--space-8);
+  margin: var(--space-4) 0;
+}
+
+
+/* ============================================================
+   CONTACT — CARDS, FORM, GOVERNMENT PANEL  (DESIGN_PLAN §4.5)
+   ============================================================ */
+
+/* Two-column contact cards */
+.contact-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  margin: var(--space-6) 0;
+}
+
+.contact-card {
+  border: 1px solid var(--color-rule-gray);
+  padding: var(--space-8);
+}
+
+.contact-card__name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--color-ink);
+  margin-bottom: var(--space-2);
+}
+
+.contact-card__role {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-steel);
+  margin-bottom: var(--space-6);
+}
+
+/* Xponential event panel */
+.event-panel {
+  border: 1px solid var(--color-rule-gray);
+  border-left: 4px solid var(--color-amber);
+  padding: var(--space-8);
+  margin: var(--space-6) 0;
+  position: relative;
+}
+
+.event-panel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-6);
+}
+
+/* Form — section groupings */
+.form-section {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-rule-gray);
+}
+
+.form-section:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.form-section__kicker {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-steel);
+  margin-bottom: var(--space-6);
+}
+
+.field {
+  margin-bottom: var(--space-6);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-chip);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-steel);
+  margin-bottom: var(--space-2);
+}
+
+label .required { color: var(--color-amber); }
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 14px 12px;
+  border: 1px solid var(--color-ink);
+  background: var(--color-field);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-width: 2px;
+  padding: 13px 11px;  /* compensate for 1px border increase */
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.55;
+}
+
+/* Custom chevron for <select> — schematic 1px-line arrow */
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7' fill='none'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%230A0A0A' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+/* Form disclaimer below submit */
+.form-disclaimer {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-steel);
+  line-height: 1.6;
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-rule-gray);
+}
+
+/* Government / program office — inverted black panel */
+.panel--inverted {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: var(--space-12) var(--space-8);
+  margin: var(--space-8) 0;
+}
+
+.panel--inverted h2 {
+  color: var(--color-paper);
+}
+
+.panel--inverted p,
+.panel--inverted li {
+  color: var(--color-paper);
+}
+
+/* Amber ■ bullets for inverted panel checklist */
+.panel--inverted ul {
+  padding: 0;
+  margin: var(--space-4) 0;
+}
+
+.panel--inverted li {
+  padding: var(--space-2) 0 var(--space-2) var(--space-6);
+  position: relative;
+  font-size: var(--text-body);
+  line-height: 1.55;
+}
+
+.panel--inverted li::before {
+  content: '■';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  color: var(--color-amber);
+  font-size: 0.45rem;
+  font-family: var(--font-mono);
+}
+
+/* General callout panels */
+.panel--callout {
+  background: var(--color-panel-gray);
+  border-left: 4px solid var(--color-ink);
+  padding: var(--space-6) var(--space-8);
+  margin: var(--space-8) 0;
+}
+
+.panel--amber {
+  background: var(--color-panel-gray);
+  border-left: 4px solid var(--color-amber);
+  padding: var(--space-6) var(--space-8);
+  margin: var(--space-8) 0;
+}
+
+
+/* ============================================================
+   § 6 — RESPONSIVE  (DESIGN_PLAN §6)
+   Desktop ≥1024px, Tablet 768–1023px, Mobile ≤767px
+   ============================================================ */
+@media (max-width: 1023px) {
+  :root { --section-v: 64px; }
+
+  h1 { font-size: 2.75rem; }
+  h2 { font-size: 1.875rem; }
+
+  main { padding: var(--section-v) var(--space-6); }
+
+  .stat-grid--5 { grid-template-columns: repeat(3, 1fr); }
+  .stat-strip.stat-grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .benefit-grid { grid-template-columns: repeat(2, 1fr); }
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 767px) {
+  :root { --section-v: 48px; }
+
+  h1 { font-size: 2.25rem; }
+  h2 { font-size: 1.625rem; }
+  h3 { font-size: 1.25rem; }
+
+  .stat-number { font-size: 3.5rem; }
+  .stat-prefix, .stat-suffix { font-size: 2rem; }
+
+  main { padding: var(--section-v) var(--space-4); }
+
+  /* Grids collapse to single column */
+  .stat-grid--5,
+  .stat-grid--3 { grid-template-columns: 1fr; }
+
+  .stat-strip.stat-grid--4 { grid-template-columns: repeat(2, 1fr); }
+
+  .card-grid,
+  .pillar-grid,
+  .benefit-grid,
+  .founder-grid,
+  .contact-cards,
+  .field-row { grid-template-columns: 1fr; }
+
+  .data-sheet__grid { grid-template-columns: 1fr; }
+  .data-sheet__header { flex-direction: column; }
+  .data-sheet__chips { align-items: flex-start; }
+
+  .credential-grid { grid-template-columns: 1fr; }
+
+  .site-footer__top { flex-direction: column; }
+  .site-footer__bottom { flex-direction: column; }
+
+  .doc-strip {
+    font-size: 8px;
+    gap: var(--space-4);
+    letter-spacing: 0.08em;
+  }
+
+  /* Timeline collapses to vertical */
+  .timeline {
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-top: 0;
+  }
+
+  .timeline__track { display: none; }
+
+  .timeline__node {
+    padding-top: 0;
+    padding-left: var(--space-8);
+    border-left: 1px solid var(--color-ink);
+  }
+
+  .timeline__dot {
+    top: 2px;
+    left: -6px;
+  }
+
+  /* Mobile nav overlay */
+  .site-nav__toggle { display: block; }
+
+  .site-nav__links {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--color-paper);
+    z-index: 99;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: var(--space-16) var(--space-8);
+    gap: var(--space-12);
+  }
+
+  .site-nav__links.is-open { display: flex; }
+
+  .site-nav__links a {
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* Stat strip collapses to 2x2 on mobile */
+  .stat-strip.stat-grid--4 .stat-panel {
+    border-right: 1px solid var(--color-rule-gray);
+  }
+
+  .stat-strip.stat-grid--4 .stat-panel:nth-child(even) {
+    border-right: none;
+  }
+
+  .sub-nav__inner {
+    gap: var(--space-6);
+  }
+}
+
+
+/* ============================================================
+   PRODUCTS.HTML — DATA-SHEET BLOCKS + SUB-NAV
+   ============================================================ */
+
+/* Scroll offset so sticky nav + sub-nav don't cover anchors */
+#sentinel-6, #phalanx, #ghost, #extended {
+  scroll-margin-top: calc(var(--nav-height) + 48px + var(--space-8));
+}
+
+/* Data-sheet section header row */
+.ds-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.ds-header__left { flex: 1; }
+
+/* Section-num + kicker on same baseline */
+.ds-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.ds-meta .kicker { margin-bottom: 0; }
+
+/* Product H2 in data-sheet — sits directly under ds-meta */
+.ds-title { margin-bottom: var(--space-3); }
+
+/* Bold tagline: 1.25rem, ink black, NOT italic */
+.tagline {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1.35;
+  margin-bottom: 0;
+}
+
+/* Schematic silhouette figure */
+.silhouette {
+  border: 1px solid var(--color-rule-gray);
+  padding: var(--space-4);
+  background: var(--color-paper);
+}
+
+.silhouette__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.silhouette figcaption {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-rule-gray);
+  margin-top: var(--space-3);
+}
+
+/* 2-column production photo grid */
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  margin: var(--space-6) 0;
+}
+
+@media (max-width: 767px) {
+  .ds-header { flex-direction: column; }
+  .photo-grid { grid-template-columns: 1fr; }
+  .ds-meta { flex-wrap: wrap; }
+}
+
+
+/* ============================================================
+   INDEX.HTML — HERO + TRUST STRIP LAYOUT
+   ============================================================ */
+
+.hero { padding: var(--space-12) 0 0; }
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: var(--space-12);
+  align-items: start;
+  margin-bottom: var(--space-8);
+}
+
+.hero__subhead {
+  font-size: 1.25rem;
+  color: var(--color-graphite);
+  font-weight: 500;
+  line-height: 1.4;
+  margin: var(--space-4) 0 var(--space-8);
+}
+
+.hero__ctas {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.hero__body {
+  color: var(--color-graphite);
+  border-top: 1px solid var(--color-rule-gray);
+  padding-top: var(--space-6);
+  margin-top: var(--space-6);
+  max-width: 800px;
+}
+
+/* Image frame — positioning context for crosshair corners */
+.img-frame {
+  position: relative;
+  max-height: 460px;
+  overflow: hidden;
+}
+
+.img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top center;
+}
+
+/* Platform fit table modifier */
+.spec-table--platform td {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--color-graphite);
+  width: auto;
+  font-weight: 400;
+}
+
+.spec-table--platform td:first-child {
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  width: 22%;
+}
+
+.spec-table--platform td:nth-child(2) {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: 700;
+  color: var(--color-ink);
+  width: 18%;
+}
+
+.spec-table--platform td:nth-child(3) {
+  width: 34%;
+  color: var(--color-graphite);
+}
+
+.spec-table--platform td:nth-child(4) {
+  color: var(--color-steel);
+  font-size: 0.875rem;
+  width: 26%;
+}
+
+/* Icon + text inline flex wrapper inside td */
+.td-icon {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.platform-icon { flex-shrink: 0; color: var(--color-ink); }
+
+/* Product name — mono, inline in table cells */
+.product-name {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-ink);
+  font-size: var(--text-meta);
+}
+
+/* Flagship names: SENTINEL-6, PHALANX, GHOST — subtle amber underline */
+.product-name--flagship {
+  border-bottom: 1px solid var(--color-amber);
+  padding-bottom: 1px;
+}
+
+/* Trust strip — individual bordered panels, 3-col grid */
+.stat-grid--trust {
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  margin: var(--space-8) 0;
+}
+
+.stat-grid--trust .stat-panel {
+  border: 1px solid var(--color-rule-gray);
+  border-right: 1px solid var(--color-rule-gray);
+  padding: var(--space-8);
+}
+
+/* Stat panel description text */
+.stat-panel__desc {
+  font-size: 0.875rem;
+  color: var(--color-steel);
+  line-height: 1.5;
+  margin-top: var(--space-3);
+}
+
+/* Closing CTA product names — large mono with slash separators */
+.cta-products {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  letter-spacing: 0.04em;
+  margin: var(--space-4) 0 var(--space-6);
+}
+
+.cta-products a { color: var(--color-ink); }
+.cta-products a:hover { color: var(--color-amber); }
+.cta-products .sep { color: var(--color-steel); font-weight: 400; }
+
+.cta-links {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1023px) {
+  .hero__grid { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+  .stat-grid--trust { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 767px) {
+  .hero__grid { grid-template-columns: 1fr; }
+  .hero__right { order: -1; }
+  .stat-grid--trust { grid-template-columns: 1fr; }
+  .cta-products { font-size: 1rem; }
+}
+
+
+/* ============================================================
+   TECHNOLOGY PAGE — COMPONENT OVERRIDES
+   ============================================================ */
+
+.spec-table--qual td:first-child {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--color-ink);
+  width: 40%;
+}
+.spec-table--qual td:nth-child(2) {
+  font-size: var(--text-body);
+  font-weight: 400;
+}
+.spec-table--qual td:nth-child(3) {
+  font-size: 0.9375rem;
+  color: var(--color-graphite);
+}
+
+.open-role__title {
+  font-family: var(--font-mono);
+  font-size: var(--text-body);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-ink);
+  margin: var(--space-4) 0;
+}
+.section-subhead {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-steel);
+  margin: var(--space-8) 0 var(--space-4);
+}
+
+.tech-cell-figure {
+  margin: var(--space-8) 0;
+}
+.tech-lead {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  line-height: 1.3;
+  margin-bottom: var(--space-4);
+}
+.ip-counter {
+  padding: var(--space-8) 0;
+  border-top: 2px solid var(--color-ink);
+  border-bottom: 2px solid var(--color-ink);
+  margin: var(--space-8) 0;
+}
+
+/* ============================================================
+   § 3.4 — PREFERS-REDUCED-MOTION  (DESIGN_PLAN §3.4)
+   ALL motion disabled. Non-negotiable for accessibility and
+   government networks where motion may be flagged.
+   Counters jump to final value. Line-draws appear fully drawn.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
